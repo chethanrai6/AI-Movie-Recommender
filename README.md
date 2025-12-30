@@ -1,30 +1,27 @@
-# 🎯 AI-Powered Movie Recommender
+# 🎯 AI-Powered Movie Recommender System
 
-An intelligent movie recommendation system powered by **BERT AI** and **Sentence Transformers**. This application uses deep learning to understand movie plots semantically and provide highly accurate recommendations based on content similarity.
+An intelligent movie recommendation system powered by **BERT (Sentence Transformers)** and built with **Streamlit**. This application uses advanced deep learning to understand movie plot semantics and provides accurate recommendations based on semantic similarity.
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)
 ![BERT](https://img.shields.io/badge/AI-BERT-green.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-## 🌟 Features
+---
 
-- 🧠 **BERT-Powered AI**: Uses `all-MiniLM-L6-v2` model for semantic understanding
-- 🎯 **Intelligent Recommendations**: Analyzes movie plots with 384-dimensional embeddings
-- 🔍 **Dual Search Mode**: Type movie name or select from dropdown
-- 🎚️ **Advanced Filters**: Language, Genre, Release Year, Rating, and Popularity
-- 🎨 **Modern UI**: Clean beige/tan theme with horizontal layout
-- ⚡ **Fast Performance**: Pre-computed embeddings for instant recommendations
-- 📊 **Semantic Similarity**: Cosine similarity on deep learning embeddings
-- 🌐 **9000+ Movies**: Extensive trending movies database
+## ✨ Features
 
-## 🤖 How It Works
+- 🧠 **BERT-Powered AI**: Uses Sentence Transformers (all-MiniLM-L6-v2) for semantic understanding
+- 🎯 **Intelligent Recommendations**: Get personalized movie suggestions based on plot similarity
+- 🔍 **Dual Search Modes**: Type movie name or select from dropdown
+- 🎚️ **Advanced Filters**: Filter by language, genre, year, rating, and popularity
+- 📊 **Smart Genre Detection**: Automatically identifies genres from plot descriptions
+- ⚡ **Fast Performance**: Cached embeddings for instant recommendations
+- 🎨 **Clean UI**: Modern beige/tan design with horizontal layout
+- 📈 **Similarity Scores**: See AI match percentage for each recommendation
+- 🌐 **No Login Required**: Start using immediately
 
-The system uses **BERT (Bidirectional Encoder Representations from Transformers)** to:
-1. Convert movie plot descriptions into 384-dimensional semantic vectors
-2. Compare user-selected movie with entire database using cosine similarity
-3. Return movies with similar themes, tone, and storylines
-4. Apply intelligent filters for personalized results
+---
 
 ## 🚀 Quick Start
 
@@ -32,14 +29,13 @@ The system uses **BERT (Bidirectional Encoder Representations from Transformers)
 
 - Python 3.8 or higher
 - pip (Python package manager)
-- 2GB RAM minimum (for BERT model)
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/ai-movie-recommender.git
-   cd ai-movie-recommender
+   git clone <your-repo-url>
+   cd movierecomend
    ```
 
 2. **Install required packages**
@@ -54,231 +50,245 @@ The system uses **BERT (Bidirectional Encoder Representations from Transformers)
 
 4. **Open in browser**
    
-   The app will automatically open at:
-   ```
-   http://localhost:8502
-   ```
+   The app will automatically open at `http://localhost:8501`
+   
+   > **Note**: On first run, the app will download the BERT model (~90MB) and compute embeddings for all movies. This takes 2-3 minutes but only happens once.
+
+---
 
 ## 📂 Project Structure
 
 ```
-ai-movie-recommender/
+movierecomend/
 │
-├── app_ai.py                   # Main AI-powered application
+├── app_ai.py                   # Main Streamlit application (BERT-based)
 ├── requirements.txt            # Python dependencies
-├── Trending_Movies.csv         # Movie dataset (9000+ movies)
-├── movie_embeddings.pkl        # Pre-computed BERT embeddings (generated on first run)
-└── README.md                   # Documentation
+├── Trending_Movies.csv         # Movie dataset (~10,000 movies)
+├── movie_embeddings.pkl        # Cached BERT embeddings (auto-generated)
+├── README.md                   # Documentation (this file)
+└── .gitignore                  # Git ignore rules
 ```
 
-## 🧠 Technical Details
+---
 
-### AI Architecture
+## 🧠 How It Works
 
-1. **BERT Model**: `all-MiniLM-L6-v2` (Sentence Transformers)
-   - 22M parameters
-   - 384-dimensional output vectors
-   - Optimized for semantic similarity tasks
+### AI Pipeline
 
-2. **Embedding Generation**
-   - Movie plot descriptions → BERT → 384-dim vectors
-   - Cached in `movie_embeddings.pkl` for fast loading
-   - First run takes 2-3 minutes, subsequent runs are instant
+1. **Data Loading**
+   - Load movie dataset (~10,000 movies)
+   - Clean and preprocess data
+   - Extract features (title, overview, ratings, etc.)
 
-3. **Similarity Calculation**
-   - Cosine similarity on embeddings
-   - Range: 0% (unrelated) to 100% (identical)
-   - Threshold: >50% for good matches
+2. **BERT Embeddings**
+   - Use pre-trained BERT model (all-MiniLM-L6-v2)
+   - Convert movie overviews to 384-dimensional semantic vectors
+   - Cache embeddings for instant retrieval
 
-4. **Smart Filtering**
-   - Language, Genre, Release Year
-   - Minimum Rating, Popularity (Rosing)
-   - Adjustable number of recommendations
+3. **Semantic Similarity**
+   - Compute cosine similarity between embeddings
+   - BERT understands context and meaning (not just keywords)
+   - Similarity scores range from 0-100%
+
+4. **Intelligent Filtering**
+   - Apply user filters (language, genre, year, rating)
+   - Auto-detect genres from plot descriptions
+   - Rank by similarity score
+
+5. **Recommendations**
+   - Return top N most similar movies
+   - Display match percentages
+   - Show detected genres and metadata
 
 ### Key Technologies
 
-- **Sentence Transformers**: BERT-based semantic embeddings
-- **scikit-learn**: Cosine similarity calculations
-- **Streamlit**: Interactive web interface
+- **BERT (Sentence Transformers)**: Deep learning model for semantic understanding
+- **all-MiniLM-L6-v2**: Lightweight, fast, and accurate (22M parameters)
+- **Cosine Similarity**: Measures semantic similarity between embeddings
+- **Streamlit**: Modern web interface
 - **Pandas & NumPy**: Data processing
-- **TensorFlow/Keras**: Deep learning backend
+- **Scikit-learn**: Machine learning utilities
+
+---
 
 ## 📊 Dataset Information
 
-The `Trending_Movies.csv` dataset contains ~9000 movies with:
+The `Trending_Movies.csv` dataset contains:
 
-- **id**: Unique identifier
+- **id**: Unique movie identifier
 - **title**: Movie name
-- **overview**: Plot description (used for AI analysis)
-- **original_language**: Language code
+- **original_title**: Original movie title
+- **overview**: Movie description/plot
+- **adult**: Adult content flag
+- **original_language**: Language code (en, hi, etc.)
 - **popularity**: Popularity score
-- **release_date**: Release date
-- **vote_average**: Rating (0-10)
+- **release_date**: Release date (YYYY-MM-DD)
+- **vote_average**: Average rating (0-10)
 - **vote_count**: Number of votes
+
+---
 
 ## 🎮 How to Use
 
-1. **Select Search Mode**
-   - Type movie name OR select from dropdown
+### 1. Search for a Movie
+- Use radio buttons to choose: "Type movie name" or "Select a movie"
+- Type or select your favorite movie
 
-2. **Apply Filters** (Optional)
-   - Language: Filter by movie language
-   - Genre: Horror, Action, Comedy, Sci-Fi, etc.
-   - Release Year: Use slider to set range
-   - Minimum Rating: Set quality threshold
-   - Minimum Rosing: Popularity filter
-   - Number of Recommendations: 5-20 movies
+### 2. Apply Filters (Optional)
+- **Language**: Filter by original language
+- **Genre**: Select specific genre (Horror, Action, Comedy, etc.)
+- **Release Year**: Adjust the year range slider
+- **Minimum Rating**: Set minimum vote average
+- **Minimum Rosing**: Set minimum popularity threshold
+- **Number of Recommendations**: Choose how many results (5-20)
 
-3. **Get Recommendations**
-   - Click "Get AI Recommendations" button
-   - View AI match scores (0-100%)
-   - Explore similar movies with detailed info
+### 3. Get AI Recommendations
+- Click "Get AI Recommendations" button
+- View AI-powered suggestions with match percentages
+- Explore detected genres and movie details
+- Read full overviews by expanding each movie card
+
+### 4. Export Results
+- Download recommendations as CSV for later reference
+
+---
 
 ## 🎨 UI Features
 
-- **Clean Layout**: Organized sections with clear headings
-- **Responsive Design**: Works on different screen sizes
-- **Dark Theme**: Modern dark color scheme (black, blue tones)
-- **Interactive Cards**: Expandable movie information
-- **Smooth Animations**: Loading spinners and transitions
-- **Emojis**: Friendly visual elements throughout
+- **Modern Design**: Clean beige/tan color scheme
+- **Horizontal Layout**: All filters in one view (no sidebar)
+- **Black Text**: High contrast for readability
+- **Match Scores**: See AI similarity percentage for each recommendation
+- **Auto Genre Detection**: Smart genre identification from plot
+- **Expandable Cards**: Click to read full movie descriptions
+- **Responsive**: Works on different screen sizes
 
 ---
 
 ## 🔧 Customization
 
-- **Clean Design**: Modern beige/tan color scheme
-- **Horizontal Layout**: All filters accessible without sidebar
-- **Responsive**: Works on desktop and tablet
-- **Black Text**: High contrast for readability
+### Change BERT Model
 
-## ⚙️ Customization
-
-### Change Recommendation Count
-
-In `app_ai.py`, adjust the slider range:
+To use a different Sentence Transformer model in `app_ai.py`:
 
 ```python
-top_n = st.slider("Number of Recommendations", 5, 20, 10)
+MODEL_NAME = 'all-MiniLM-L6-v2'  # Change to another model
 ```
 
-### Modify Filters
+Popular alternatives:
+- `all-mpnet-base-v2` (higher accuracy, slower)
+- `paraphrase-MiniLM-L6-v2` (similar performance)
 
-Edit filter options:
-
-```python
-genres = ['All', 'Horror', 'Action', 'Comedy', 'Sci-Fi', 'Romance', 
-         'Thriller', 'Drama', 'Fantasy', 'Adventure']
-```
-
-### Customize Theme
-
-Edit CSS in the `st.markdown()` section:
-
-```python
-/* Change background color */
-.main {
-    background-color: #f5e6d3;  /* Beige/tan */
-}
-
-/* Button colors */
-.stButton>button {
-    background-color: #c9a77c;  /* Tan button */
-}
-```
+---
 
 ## 📈 Performance
 
-- **Dataset Size**: ~9,000 movies
-- **First Run**: 2-3 minutes (BERT embedding computation)
-- **Subsequent Runs**: Instant (cached embeddings)
+- **Dataset Size**: ~10,000 movies
+- **Model Size**: ~90 MB (downloaded on first run)
+- **Embeddings**: ~300 MB (cached after first run)
+- **First Run**: 2-3 minutes (model download + embedding computation)
+- **Subsequent Runs**: Instant (uses cached embeddings)
 - **Recommendation Speed**: <1 second
-- **Memory Usage**: ~500MB (with BERT model)
+- **Memory Usage**: ~500-700 MB
 
-Performance optimizations:
-- `@st.cache_resource` for model loading
-- `@st.cache_data` for data loading
-- Pre-computed embeddings saved to disk
-- Batch processing for embedding generation
+---
 
 ## 🐛 Troubleshooting
 
 ### Issue: Module not found
-**Solution**:
+**Solution**: Install all requirements
 ```bash
 pip install -r requirements.txt
 ```
 
-### Issue: Keras compatibility error
-**Solution**:
+### Issue: Keras 3 compatibility error
+**Solution**: Install tf-keras
 ```bash
 pip install tf-keras
 ```
 
-### Issue: CSV file not found
-**Solution**: Ensure `Trending_Movies.csv` is in the same directory as `app_ai.py`
+### Issue: Movie not found
+**Solution**: Use the dropdown selector instead of typing
 
 ### Issue: Port already in use
-**Solution**:
+**Solution**: Run on different port
 ```bash
 streamlit run app_ai.py --server.port 8503
 ```
 
-### Issue: Slow first run
-**Solution**: This is normal. BERT is computing embeddings for all movies. Subsequent runs will be instant.
+---
 
 ## 🔮 Future Enhancements
 
-- [ ] Movie posters via TMDB API
-- [ ] User ratings and watchlist
-- [ ] Collaborative filtering hybrid model
+- [ ] Add movie posters via TMDB API
+- [ ] Implement collaborative filtering
+- [ ] User rating system
+- [ ] Watch history tracking
 - [ ] Movie trailer integration
-- [ ] Export recommendations to CSV/PDF
-- [ ] Dark mode toggle
-- [ ] Multi-language interface
 - [ ] Advanced analytics dashboard
-- [ ] Social sharing features
-
-## 📚 Resources
-
-### AI/ML Documentation
-
-- **BERT**: [Google Research BERT](https://github.com/google-research/bert)
-- **Sentence Transformers**: [SBERT Documentation](https://www.sbert.net/)
-- **Cosine Similarity**: [Scikit-learn Metrics](https://scikit-learn.org/stable/modules/metrics.html)
-
-### Streamlit Resources
-
-- [Streamlit Docs](https://docs.streamlit.io/)
-- [Streamlit Gallery](https://streamlit.io/gallery)
-- [Streamlit Community](https://discuss.streamlit.io/)
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to:
-- Fork the repository
-- Create a feature branch
-- Submit a pull request
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
-## 🙏 Acknowledgments
-
-- **BERT Model**: Google Research & Hugging Face
-- **Sentence Transformers**: UKPLab
-- **Dataset**: Trending movies collection
-- **UI Inspiration**: Modern streaming platforms
-
-## 👨‍💻 Author
-
-Built with 💚 using:
-- **BERT AI** - Deep learning for NLP
-- **Streamlit** - Web framework
-- **Sentence Transformers** - Semantic embeddings
-- **Python** - Programming language
 
 ---
 
-**Discover your next favorite movie with AI! 🎯🍿**
+## 📚 Learn More
+
+### About the Technology
+
+- **Sentence Transformers**: [Official Documentation](https://www.sbert.net/)
+- **BERT**: [Google Research Paper](https://arxiv.org/abs/1810.04805)
+- **Cosine Similarity**: [Similarity Metrics](https://en.wikipedia.org/wiki/Cosine_similarity)
+
+### Streamlit Resources
+
+- [Streamlit Documentation](https://docs.streamlit.io/)
+- [Streamlit Gallery](https://streamlit.io/gallery)
+
+---
+
+## 👨‍💻 Developer
+
+Built with ❤️ using:
+- **Streamlit** - Modern web framework
+- **Sentence Transformers** - BERT embeddings
+- **Scikit-learn** - ML utilities
+- **Pandas & NumPy** - Data processing
+
+---
+
+## 📄 License
+
+MIT License - Free to use for educational and personal purposes.
+
+---
+
+## 🚀 Quick Commands
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Run the app
+streamlit run app_ai.py
+
+# Run on custom port
+streamlit run app_ai.py --server.port 8503
+
+# Clear cache
+streamlit cache clear
+```
+
+---
+
+**Happy Movie Discovering! 🎬🍿**
+
+---
+
+## � Support
+
+If you encounter any issues or have questions:
+1. Check the troubleshooting section above
+2. Review the code comments in `app.py`
+3. Ensure all dependencies are installed correctly
+
+---
+
+**Enjoy discovering new movies! �🍿**

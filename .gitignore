@@ -4,9 +4,6 @@ __pycache__/
 *$py.class
 *.so
 .Python
-env/
-venv/
-ENV/
 build/
 develop-eggs/
 dist/
@@ -23,26 +20,46 @@ wheels/
 .installed.cfg
 *.egg
 
-# Streamlit
-.streamlit/
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
 
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# PyCharm
-.idea/
+# Streamlit
+.streamlit/
 
-# VS Code
-.vscode/
+# Cache files
+*.pkl
+movie_embeddings.pkl
+__pycache__
+
+# Model cache
+.cache/
+models/
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
 
 # OS
-.DS_Store
 Thumbs.db
+.DS_Store
 
-# Large files (embeddings will be regenerated)
-movie_embeddings.pkl
-
-# Backup files
-*_backup.py
-*_modified.py
-fix_app.py
+# Large files (optional - uncomment if not tracking dataset)
+# Trending_Movies.csv

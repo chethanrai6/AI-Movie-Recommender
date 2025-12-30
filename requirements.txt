@@ -1,12 +1,10 @@
-# Core Dependencies for AI-Powered Movie Recommender
+# Core Dependencies for AI Movie Recommendation System
 streamlit>=1.28.0
 pandas>=2.0.0
 numpy>=1.24.0
 scikit-learn>=1.3.0
-
-# AI/Deep Learning
 sentence-transformers>=2.2.0
 tf-keras>=2.16.0
 
-# Performance
+# Optional: For better performance
 scipy>=1.11.0
